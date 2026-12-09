@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Déjà vu Pastelería</title>
-<meta name="claude:search" content="Landing page de una pastelería de barrio en Maipú, Chile: tortas, pasteles, cóctel, postres y pan. Muestra productos, cómo pedir una torta a pedido, delivery, horario y ubicación, con botón a WhatsApp. Estética limpia y aireada en rosa pastel, celeste, crema y menta, con una vitrina ilustrada.">
+<meta name="claude:search" content="Landing page de una pastelería de barrio en Maipú, Chile: tortas, pasteles, cóctel, postres y pan. Muestra productos, cómo pedir una torta a pedido, delivery, horario y ubicación, con botón a WhatsApp. Estética limpia en rosa pastel, celeste, crema y menta, con una vitrina ilustrada animada, cinta de productos en movimiento y una versión simplificada para celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +47,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .hero{background:linear-gradient(var(--crema) 0 72%,var(--bg) 72%);padding-bottom:0}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(76px,12vw,150px);line-height:.9;color:var(--ink)}
-.hero h1 span{display:block;font:800 clamp(20px,2.4vw,28px)/1.2 Nunito,sans-serif;color:var(--acento);margin-top:12px;letter-spacing:0}
+.hero h1 span{display:block;font:800 clamp(20px,2.4vw,28px)/1.2 Nunito,sans-serif;color:var(--acento);margin-top:28px;letter-spacing:0}
 .hero .side p{color:var(--soft);font-size:18px;margin-bottom:20px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding:0;list-style:none}
@@ -102,12 +102,76 @@ footer .brand{font-size:40px;line-height:1}
 footer p{color:var(--soft);font-size:15px}
 footer a{font-weight:700}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
+/* motion */
 @keyframes steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-6px);opacity:.5}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drift{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-440px) rotate(200deg)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 6px 0 #c9627f,0 0 0 0 rgba(222,119,149,.45)}60%{box-shadow:0 6px 0 #c9627f,0 0 0 14px rgba(222,119,149,0)}}
 .float{animation:steam 3.5s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.float{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+.hero h1,.hero .side,.scene{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .side{animation-delay:.15s}.scene{animation-delay:.3s}
+.bob{animation:bob 4s ease-in-out infinite}
+.bob.d1{animation-delay:-1s}.bob.d2{animation-delay:-2s}.bob.d3{animation-delay:-3s}
+.sprinkle{animation:drift linear infinite;transform-box:fill-box;transform-origin:center}
+.btn.main.pulse{animation:pulse 2.6s ease-out infinite}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 0 -6px var(--line)}
+.card:hover svg{animation:sway .6s ease-in-out 2}
+.feat{transition:transform .25s}
+.feat:hover{transform:translateY(-6px) rotate(-.6deg)}
+.feat .pic svg{transition:transform .4s}
+.feat:hover .pic svg{transform:scale(1.08)}
+.steps li{transition:transform .2s,background .2s}
+.steps li:hover{transform:translateX(6px);background:#FCE7EF}
+.ribbon{background:var(--acento);color:#fff;overflow:hidden;padding:14px 0;font-weight:800;font-size:18px}
+.ribbon div{display:flex;width:max-content;animation:slide 28s linear infinite}
+.ribbon span{padding:0 22px;white-space:nowrap}
+.ribbon span::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--crema);margin-left:44px;vertical-align:middle}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.mbar{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav ul{display:none}nav .btn{margin-left:auto}}
 @media(max-width:780px){.hero .top,.pedido .cols,.visit .cols{grid-template-columns:minmax(0,1fr)}.dest .row{grid-template-columns:minmax(0,1fr)}.deli .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.hero{background:linear-gradient(var(--crema) 0 80%,var(--bg) 80%)}.scene{border-radius:20px 20px 0 0;margin-inline:-8px}nav .logo small{display:none}}
+/* phone: a simpler, shorter page */
+@media(max-width:600px){
+body{font-size:16px;padding-bottom:76px}
+.band{padding-block:44px}
+nav .logo small,nav .btn{display:none}
+nav .logo{font-size:30px}
+.hero{background:linear-gradient(var(--crema) 0 84%,var(--bg) 84%)}
+.hero h1,.hero .side{text-align:center}
+.hero .side p{font-size:16px}
+.hero .cta,.facts{justify-content:center}
+.hero .cta .ghost{display:none}
+.scene{border-radius:20px 20px 0 0;margin-inline:-8px}
+.scene svg{height:230px;width:100%}
+.lead{font-size:16px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.card{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:18px 10px;gap:8px}
+.card svg{width:56px;height:56px}
+.card p{display:none}
+.card h3{font-size:17px}
+.dest .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}
+.feat{flex:0 0 78%;scroll-snap-align:center}
+.feat .pic{height:130px}
+.feat .txt p{display:none}
+.box{display:none}
+.steps li{padding:10px 12px;grid-template-columns:38px minmax(0,1fr);gap:12px;font-size:15px}
+.steps li::before{width:38px;height:38px;font-size:17px}
+.pedido .btn{display:none}
+.deli .big{font-size:44px}
+.map{min-height:200px}
+.info div{padding:14px 16px}
+.info strong{font-size:17px}
+.ribbon{font-size:15px;padding:10px 0}
+footer,footer .wrap{text-align:center;justify-content:center}
+.mbar{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:9}
+.mbar a{flex:1;justify-content:center;min-height:52px}
+}
 </style>
 </head>
 <body>
@@ -146,7 +210,7 @@ footer a{font-weight:700}
       <div class="side">
         <p>Tortas, pasteles, cóctel y pan hechos cada día en nuestro local de Maipú. Ven a la vitrina o encarga tu torta para ese momento que quieres recordar.</p>
         <div class="cta">
-          <a class="btn main" href="https://wa.me/56935300852?text=Hola%20D%C3%A9j%C3%A0%20vu%2C%20quiero%20encargar%20una%20torta" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Encargar por WhatsApp</a>
+          <a class="btn main pulse" href="https://wa.me/56935300852?text=Hola%20D%C3%A9j%C3%A0%20vu%2C%20quiero%20encargar%20una%20torta" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Encargar por WhatsApp</a>
           <a class="btn ghost" href="#productos">Ver productos</a>
         </div>
         <ul class="facts">
@@ -160,6 +224,7 @@ footer a{font-weight:700}
         <rect width="1200" height="420" fill="#FCE7EF"/>
         <g opacity=".55" fill="#fff"><circle cx="90" cy="70" r="40"/><circle cx="1110" cy="60" r="56"/><circle cx="1010" cy="120" r="22"/><circle cx="200" cy="140" r="18"/></g>
         <path d="M0 60h1200" stroke="#F5B5CC" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+        <g opacity=".8"><rect class="sprinkle" x="503" y="438" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:15s;animation-delay:-15s"/><rect class="sprinkle" x="337" y="411" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:9s;animation-delay:-12s"/><rect class="sprinkle" x="1145" y="437" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:12s;animation-delay:-16s"/><rect class="sprinkle" x="1119" y="446" width="5" height="14" rx="2.5" fill="#B9DFC8" style="animation-duration:11s;animation-delay:-3s"/><rect class="sprinkle" x="556" y="427" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:13s;animation-delay:-8s"/><rect class="sprinkle" x="416" y="421" width="5" height="14" rx="2.5" fill="#B9DFC8" style="animation-duration:13s;animation-delay:-11s"/><rect class="sprinkle" x="197" y="443" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:17s;animation-delay:-7s"/><rect class="sprinkle" x="384" y="431" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:13s;animation-delay:-2s"/><rect class="sprinkle" x="1141" y="438" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:13s;animation-delay:-18s"/><rect class="sprinkle" x="658" y="465" width="5" height="14" rx="2.5" fill="#ADD8E6" style="animation-duration:15s;animation-delay:-13s"/><rect class="sprinkle" x="610" y="455" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:11s;animation-delay:-7s"/><rect class="sprinkle" x="644" y="433" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:10s;animation-delay:-1s"/><rect class="sprinkle" x="967" y="435" width="5" height="14" rx="2.5" fill="#fff" style="animation-duration:17s;animation-delay:-15s"/><rect class="sprinkle" x="722" y="418" width="5" height="14" rx="2.5" fill="#ADD8E6" style="animation-duration:10s;animation-delay:-13s"/><rect class="sprinkle" x="435" y="456" width="5" height="14" rx="2.5" fill="#B9DFC8" style="animation-duration:11s;animation-delay:-11s"/><rect class="sprinkle" x="912" y="441" width="5" height="14" rx="2.5" fill="#fff" style="animation-duration:12s;animation-delay:-10s"/><rect class="sprinkle" x="226" y="407" width="5" height="14" rx="2.5" fill="#ADD8E6" style="animation-duration:13s;animation-delay:-18s"/><rect class="sprinkle" x="506" y="415" width="5" height="14" rx="2.5" fill="#B9DFC8" style="animation-duration:11s;animation-delay:-9s"/><rect class="sprinkle" x="960" y="403" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:14s;animation-delay:-2s"/><rect class="sprinkle" x="605" y="441" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:14s;animation-delay:-9s"/><rect class="sprinkle" x="678" y="419" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:18s;animation-delay:-2s"/><rect class="sprinkle" x="620" y="424" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:13s;animation-delay:-4s"/></g>
         <!-- vitrina -->
         <rect x="40" y="120" width="1120" height="250" rx="22" fill="#fff" opacity=".55"/>
         <rect x="40" y="120" width="1120" height="14" rx="7" fill="#ADD8E6"/>
@@ -168,12 +233,12 @@ footer a{font-weight:700}
         <rect x="0" y="360" width="1200" height="60" fill="#FFFFFF"/>
         <rect x="40" y="350" width="1120" height="20" rx="6" fill="#F5B5CC"/>
         <!-- left: cupcakes -->
-        <g transform="translate(110 210)"><use href="#cup" width="96" height="96"/></g>
-        <g transform="translate(196 214)"><use href="#cup" width="88" height="88"/></g>
+        <g transform="translate(110 210)"><g class="bob d1"><use href="#cup" width="96" height="96"/></g></g>
+        <g transform="translate(196 214)"><g class="bob d2"><use href="#cup" width="88" height="88"/></g></g>
         <!-- príncipes tray -->
-        <g transform="translate(290 196)"><use href="#tray" width="120" height="120"/></g>
+        <g transform="translate(290 196)"><g class="bob d3"><use href="#tray" width="120" height="120"/></g></g>
         <!-- big cake center -->
-        <g transform="translate(430 0)">
+        <g transform="translate(430 0)"><g class="bob d2" style="animation-duration:6s">
           <ellipse cx="170" cy="304" rx="160" ry="16" fill="#ADD8E6"/>
           <rect x="166" y="290" width="8" height="14" fill="#ADD8E6"/>
           <rect x="40" y="208" width="260" height="86" rx="18" fill="#F5B5CC"/>
@@ -187,12 +252,12 @@ footer a{font-weight:700}
           <g fill="#DE7795"><circle cx="140" cy="80" r="9"/><circle cx="170" cy="74" r="10"/><circle cx="200" cy="80" r="9"/></g>
           <path d="M170 64c2-8 8-12 14-12" stroke="#7fb79a" stroke-width="4" fill="none" stroke-linecap="round"/>
           <g fill="#DE7795"><circle cx="70" cy="270" r="5"/><circle cx="120" cy="278" r="5"/><circle cx="170" cy="270" r="5"/><circle cx="220" cy="278" r="5"/><circle cx="270" cy="270" r="5"/></g>
-          <g class="float"><path d="M300 92l8-14 8 14-8 14z" fill="#ADD8E6"/><path d="M28 140l6-10 6 10-6 10z" fill="#B9DFC8"/></g>
+          </g><g class="float"><path d="M300 92l8-14 8 14-8 14z" fill="#ADD8E6"/><path d="M28 140l6-10 6 10-6 10z" fill="#B9DFC8"/></g>
         </g>
         <!-- right: mini torta, slice, bread -->
-        <g transform="translate(790 186)"><use href="#cake" width="130" height="130"/></g>
-        <g transform="translate(920 216)"><use href="#slice" width="96" height="96"/></g>
-        <g transform="translate(1010 222)"><use href="#croi" width="96" height="96"/></g>
+        <g transform="translate(790 186)"><g class="bob d0"><use href="#cake" width="130" height="130"/></g></g>
+        <g transform="translate(920 216)"><g class="bob d1"><use href="#slice" width="96" height="96"/></g></g>
+        <g transform="translate(1010 222)"><g class="bob d2"><use href="#croi" width="96" height="96"/></g></g>
         <!-- price tags -->
         <g font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#3E2A31">
           <rect x="802" y="318" width="108" height="28" rx="14" fill="#fff"/><text x="856" y="338" text-anchor="middle">Mini torta</text>
@@ -202,6 +267,8 @@ footer a{font-weight:700}
     </div>
   </div>
 </header>
+
+<div class="ribbon" aria-hidden="true"><div><span>Tortas</span><span>Pasteles</span><span>Cóctel</span><span>Postres</span><span>Príncipes con manjar</span><span>Mini tortas</span><span>Pan del día</span><span>Delivery en Maipú</span><span>Tortas</span><span>Pasteles</span><span>Cóctel</span><span>Postres</span><span>Príncipes con manjar</span><span>Mini tortas</span><span>Pan del día</span><span>Delivery en Maipú</span></div></div>
 
 <section class="band" id="productos">
   <div class="wrap">
@@ -309,5 +376,20 @@ footer a{font-weight:700}
     </div>
   </div>
 </footer>
+<div class="mbar">
+  <a class="btn main" href="https://wa.me/56935300852?text=Hola%20D%C3%A9j%C3%A0%20vu%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
+  <a class="btn ghost" href="#visitanos" style="flex:0 0 auto">Cómo llegar</a>
+</div>
+<script>
+{
+  const els=document.querySelectorAll('main h2,section h2,.lead,.card,.feat,.steps li,.info div,.map,.deli .big,.box');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const vh=innerHeight;
+    const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in');t.style.transitionDelay=''},1100)}},{threshold:.12});
+    els.forEach((el,k)=>{if(el.getBoundingClientRect().top>vh*.9){el.classList.add('rv');el.style.transitionDelay=(k%3)*90+'ms';io.observe(el)}});
+    document.documentElement.classList.add('js');
+  }
+}
+</script>
 </body>
 </html>
