@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Déjà vu Pastelería</title>
-<meta name="claude:search" content="Landing page de una pastelería de barrio en Maipú, Chile: tortas, pasteles, cóctel, postres y pan. Muestra productos con fotos reales, galería de la vitrina, cómo pedir una torta, delivery, horario y ubicación, con botón a WhatsApp. Estética limpia en rosa pastel, celeste, crema y menta, con vitrina ilustrada animada y versión simplificada para celular.">
+<meta name="claude:search" content="Landing page de una pastelería de barrio en Maipú, Chile: tortas, pasteles, cóctel, postres y pan, con fotos reales y galería de la vitrina. Incluye un formulario para armar una torta a pedido (sabor, tamaño, fecha, diseño, mensaje) que arma el mensaje y lo abre en WhatsApp, más delivery, horario y ubicación. Estética limpia en rosa pastel, celeste, crema y menta, con animaciones y versión simplificada para celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -72,13 +72,41 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .price small{font-size:15px;color:var(--soft);font-weight:700}
 /* pedido */
 .pedido .cols{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;background:var(--crema);border-radius:18px;padding:14px 18px}
-.steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--acento)}
-.steps b{color:var(--ink)}
-.box{background:var(--celeste);border-radius:28px;padding:30px;margin-top:28px}
-.box svg{width:100%;height:auto;max-height:220px}
-.box p{margin-top:14px;font-weight:700}
+.pside{position:sticky;top:96px}
+.chat{margin-top:26px;border-radius:24px;overflow:hidden;background:#ECE5DD;box-shadow:0 10px 0 -4px var(--line)}
+.chead{display:flex;gap:12px;align-items:center;background:#E8F5EE;padding:12px 16px}
+.chead svg{width:30px;height:30px;color:#3E2A31}
+.chead span{display:block;font-size:13px;color:var(--soft)}
+.cbody{padding:18px;min-height:180px;background:var(--crema)}
+.bubble{background:#fff;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:15px;line-height:1.5;white-space:pre-line;margin-left:auto;max-width:92%;box-shadow:0 2px 0 var(--line)}
+#tf{display:grid;gap:14px}
+[hidden]{display:none!important}
+.st{border:0;margin:0;background:var(--crema);border-radius:20px;padding:16px 18px 18px;display:grid;gap:12px;transition:background .2s}
+.st:focus-within{background:#FCE7EF}
+.st legend{float:left;width:100%;display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;padding:0}
+.st legend i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--acento);flex:none;transition:background .2s,color .2s}
+.st.ok legend i{background:var(--acento);color:#fff}
+.st>*:not(legend){clear:both}
+#tf label{display:grid;gap:6px;font-weight:700;font-size:15px}
+#tf input[type=text],#tf input[type=date],#tf input[type=time],#tf select,#tf textarea{font:16px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid #fff;border-radius:14px;padding:10px 12px;min-height:46px;width:100%}
+#tf textarea{resize:vertical}
+#tf input:focus,#tf select:focus,#tf textarea:focus{outline:none;border-color:var(--rosa)}
+#tf .bad{border-color:var(--acento)!important}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block!important}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid #fff;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+.chips span:hover{transform:translateY(-2px)}
+.chips input:checked+span{background:var(--rosa);border-color:var(--acento)}
+.chips input:focus-visible+span{outline:3px solid var(--celeste);outline-offset:2px}
+.chips.bad span{border-color:var(--acento)}
+#tf .check{display:flex!important;gap:10px;align-items:flex-start;font-weight:600}
+.check input{width:22px;height:22px;accent-color:var(--acento);flex:none;margin:1px 0 0}
+.err{color:#B4405F;font-weight:800;margin:0;min-height:0}
+.err:empty{display:none}
+.send{display:flex;gap:10px;flex-wrap:wrap}
+.send .ghost{font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
 /* delivery */
 .deli{background:var(--menta)}
 .deli .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(20px,4vw,48px);align-items:center}
@@ -136,8 +164,6 @@ footer a{font-weight:700}
 .ggrid figure:hover img{transform:scale(1.06)}
 .ggrid figcaption{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
 .feat:hover .pic svg{transform:scale(1.08)}
-.steps li{transition:transform .2s,background .2s}
-.steps li:hover{transform:translateX(6px);background:#FCE7EF}
 .ribbon{background:var(--acento);color:#fff;overflow:hidden;padding:14px 0;font-weight:800;font-size:18px}
 .ribbon div{display:flex;width:max-content;animation:slide 28s linear infinite}
 .ribbon span{padding:0 22px;white-space:nowrap}
@@ -177,10 +203,14 @@ nav .logo{font-size:30px}
 .ghead .btn{display:none}
 .dimg{display:none}
 .feat .txt p{display:none}
-.box{display:none}
-.steps li{padding:10px 12px;grid-template-columns:38px minmax(0,1fr);gap:12px;font-size:15px}
-.steps li::before{width:38px;height:38px;font-size:17px}
-.pedido .btn{display:none}
+.pside{position:static}
+.cbody{min-height:0}
+.st{padding:14px}
+.st legend{font-size:17px}
+.two{gap:8px}
+.chips span{padding:0 13px;font-size:15px}
+.send .btn{flex:1 1 100%;justify-content:center}
+.chat{display:none}
 .deli .big{font-size:44px}
 .map{min-height:200px}
 .info div{padding:14px 16px}
@@ -215,7 +245,7 @@ footer,footer .wrap{text-align:center;justify-content:center}
       <li><a href="#productos">Productos</a></li>
       <li><a href="#destacados">Destacados</a></li>
       <li><a href="#galeria">Galería</a></li>
-      <li><a href="#pedido">Tortas a pedido</a></li>
+      <li><a href="#pedido">Arma tu torta</a></li>
       <li><a href="#visitanos">Visítanos</a></li>
     </ul>
     <a class="btn main" href="https://wa.me/56935300852?text=Hola%20D%C3%A9j%C3%A0%20vu%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir</a>
@@ -340,25 +370,67 @@ footer,footer .wrap{text-align:center;justify-content:center}
 
 <section class="band pedido" id="pedido">
   <div class="wrap cols">
-    <div>
-      <h2>Tortas a pedido</h2>
-      <p class="lead">Hacemos de tus momentos algo dulce e inolvidable. Así de simple es encargar la tuya.</p>
-      <div class="box">
-        <svg viewBox="0 0 320 200" aria-hidden="true"><rect x="60" y="70" width="200" height="120" rx="10" fill="#fff"/><path d="M50 60h220l-10 24H60z" fill="#FFF2DC"/><rect x="150" y="60" width="20" height="130" fill="#F5B5CC"/><rect x="60" y="110" width="200" height="16" fill="#F5B5CC"/><path d="M160 60c-30-30-60-20-46 0 10 10 46 0 46 0zm0 0c30-30 60-20 46 0-10 10-46 0-46 0z" fill="#DE7795"/><text x="160" y="164" text-anchor="middle" font-family="Parisienne,cursive" font-size="30" fill="#3E2A31">Déjà vu</text></svg>
-        <p>Variedad de sabores, diseño tradicional o personalizado y mensaje escrito en la torta.</p>
+    <div class="pside">
+      <h2>Arma tu torta a pedido</h2>
+      <p class="lead">Elige cada detalle aquí y te armamos el mensaje listo para enviar por WhatsApp. Nosotros te respondemos con el precio y el abono.</p>
+      <div class="chat" aria-live="polite">
+        <div class="chead"><svg><use href="#wa"/></svg><div><b>Déjà vu Pastelería</b><span>+56 9 3530 0852</span></div></div>
+        <div class="cbody"><p class="bubble" id="preview"></p></div>
       </div>
     </div>
-    <div>
-      <ol class="steps">
-        <li><span>Escoge el <b>sabor</b> y el <b>relleno</b>.</span></li>
-        <li><span>Selecciona el <b>tamaño</b> según la cantidad de porciones.</span></li>
-        <li><span>Indícanos la <b>fecha y hora</b> de entrega.</span></li>
-        <li><span>Elige el <b>diseño</b>: tradicional o personalizado.</span></li>
-        <li><span>Cuéntanos si quieres un <b>mensaje</b> escrito en la torta.</span></li>
-        <li><span>Confirma tu pedido con el <b>abono</b> correspondiente.</span></li>
-      </ol>
-      <p style="margin-top:22px"><a class="btn main" href="https://wa.me/56935300852?text=Hola%20D%C3%A9j%C3%A0%20vu%2C%20quiero%20cotizar%20una%20torta%20a%20pedido" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Cotizar mi torta</a></p>
-    </div>
+    <form id="tf" novalidate>
+      <fieldset class="st"><legend><i>1</i>Sabor y relleno</legend>
+        <div class="two">
+          <label>Bizcocho<select id="f-sabor"><option value="">Elige un sabor</option><option>Vainilla</option><option>Chocolate</option><option>Tres leches</option><option>Selva negra</option><option>Panqueque</option><option>Otro</option></select></label>
+          <label>Relleno<select id="f-relleno"><option value="">Elige un relleno</option><option>Manjar</option><option>Crema pastelera</option><option>Frambuesa</option><option>Mousse de chocolate</option><option>Lúcuma</option><option>Durazno</option><option>Otro</option></select></label>
+        </div>
+        <label class="otro" id="w-otro" hidden>¿Cuál otro sabor o relleno?<input id="f-otro" type="text" maxlength="80" placeholder="Ej: frutilla con crema"></label>
+      </fieldset>
+      <fieldset class="st"><legend><i>2</i>Tamaño</legend>
+        <div class="chips" id="f-tam">
+          <label><input type="radio" name="tam" value="4 a 5 personas (mini torta)"><span>4-5 pers.</span></label>
+          <label><input type="radio" name="tam" value="10 personas"><span>10 pers.</span></label>
+          <label><input type="radio" name="tam" value="15 personas"><span>15 pers.</span></label>
+          <label><input type="radio" name="tam" value="20 personas"><span>20 pers.</span></label>
+          <label><input type="radio" name="tam" value="30 personas"><span>30 pers.</span></label>
+          <label><input type="radio" name="tam" value="40 personas o más"><span>40+ pers.</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="st"><legend><i>3</i>Fecha, hora y entrega</legend>
+        <div class="two">
+          <label>Fecha<input id="f-fecha" type="date"></label>
+          <label>Hora<input id="f-hora" type="time" min="10:30" max="20:00" step="900"></label>
+        </div>
+        <div class="chips" id="f-ent">
+          <label><input type="radio" name="ent" value="Retiro en el local" checked><span>Retiro en local</span></label>
+          <label><input type="radio" name="ent" value="Delivery en Maipú"><span>Delivery en Maipú</span></label>
+        </div>
+        <label id="w-dir" hidden>Dirección de entrega<input id="f-dir" type="text" maxlength="120" placeholder="Calle, número, villa"></label>
+      </fieldset>
+      <fieldset class="st"><legend><i>4</i>Diseño</legend>
+        <div class="chips" id="f-dis">
+          <label><input type="radio" name="dis" value="Tradicional" checked><span>Tradicional</span></label>
+          <label><input type="radio" name="dis" value="Personalizado"><span>Personalizado</span></label>
+        </div>
+        <div id="w-dis" hidden>
+          <label class="check"><input type="checkbox" id="f-foto"><span>Con foto en papel de azúcar (te la pedimos por WhatsApp)</span></label>
+          <label>Cuéntanos la idea<textarea id="f-idea" rows="2" maxlength="300" placeholder="Temática, colores, personaje..."></textarea></label>
+        </div>
+      </fieldset>
+      <fieldset class="st"><legend><i>5</i>Mensaje en la torta</legend>
+        <label>Texto (opcional)<input id="f-msg" type="text" maxlength="60" placeholder="Ej: Feliz cumpleaños, Sofi"></label>
+      </fieldset>
+      <fieldset class="st"><legend><i>6</i>Tus datos y abono</legend>
+        <label>Tu nombre<input id="f-nom" type="text" maxlength="60" autocomplete="name" placeholder="Nombre y apellido"></label>
+        <label class="check"><input type="checkbox" id="f-abono"><span>Entiendo que el pedido se confirma con el abono correspondiente.</span></label>
+      </fieldset>
+      <p class="err" id="err" role="alert"></p>
+      <div class="send">
+        <a class="btn main" id="go" href="https://wa.me/56935300852" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar pedido por WhatsApp</a>
+        <button type="button" class="btn ghost" id="reset">Limpiar</button>
+      </div>
+      <p class="note">Se abre WhatsApp con tu mensaje listo; solo tienes que enviarlo. Sabores y tamaños de referencia: el local confirma disponibilidad y precio.</p>
+    </form>
   </div>
 </section>
 
@@ -416,13 +488,70 @@ footer,footer .wrap{text-align:center;justify-content:center}
 </div>
 <script>
 {
-  const els=document.querySelectorAll('section h2,.lead,.card,.feat,.ggrid figure,.steps li,.info div,.map,.deli .big,.dimg,.box');
+  const els=document.querySelectorAll('section h2,.lead,.card,.feat,.ggrid figure,.info div,.map,.deli .big,.dimg');
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const vh=innerHeight;
     const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in');t.style.transitionDelay=''},1100)}},{threshold:.12});
     els.forEach((el,k)=>{if(el.getBoundingClientRect().top>vh*.9){el.classList.add('rv');el.style.transitionDelay=(k%3)*90+'ms';io.observe(el)}});
     document.documentElement.classList.add('js');
   }
+}
+</script>
+<script>
+{
+  const $=id=>document.getElementById(id), f=$('tf'), K='dejavu-pedido';
+  const pad=n=>String(n).padStart(2,'0');
+  const t=new Date(); t.setDate(t.getDate()+1); $('f-fecha').min=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+  const radio=n=>(f.querySelector('input[name='+n+']:checked')||{}).value||'';
+  const fmtDate=v=>{if(!v)return '';const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'})};
+  const read=()=>({sabor:$('f-sabor').value,relleno:$('f-relleno').value,otro:$('f-otro').value.trim(),tam:radio('tam'),fecha:$('f-fecha').value,hora:$('f-hora').value,ent:radio('ent'),dir:$('f-dir').value.trim(),dis:radio('dis'),foto:$('f-foto').checked,idea:$('f-idea').value.trim(),msg:$('f-msg').value.trim(),nom:$('f-nom').value.trim(),abono:$('f-abono').checked});
+  const build=d=>{
+    const L=['¡Hola Déjà vu! 🎂 Quiero encargar una torta:',''];
+    L.push('• Sabor: '+(d.sabor||'—')+(d.relleno?' con relleno de '+d.relleno.toLowerCase():''));
+    if(d.otro)L.push('• Detalle sabor/relleno: '+d.otro);
+    L.push('• Tamaño: '+(d.tam||'—'));
+    L.push('• Fecha: '+(d.fecha?fmtDate(d.fecha):'—')+(d.hora?' a las '+d.hora:''));
+    L.push('• Entrega: '+d.ent+(d.ent.startsWith('Delivery')&&d.dir?' ('+d.dir+')':''));
+    L.push('• Diseño: '+d.dis+(d.dis==='Personalizado'&&d.foto?', con foto en papel de azúcar':''));
+    if(d.dis==='Personalizado'&&d.idea)L.push('• Idea: '+d.idea);
+    if(d.msg)L.push('• Mensaje en la torta: "'+d.msg+'"');
+    L.push('','Quedo atento/a al precio y al abono para confirmar.');
+    if(d.nom)L.push('Saludos, '+d.nom);
+    return L.join('\n');
+  };
+  const check=d=>{const e=[];
+    if(!d.sabor||!d.relleno)e.push(['f-sabor','elige sabor y relleno']);
+    if((d.sabor==='Otro'||d.relleno==='Otro')&&!d.otro)e.push(['f-otro','cuéntanos el otro sabor o relleno']);
+    if(!d.tam)e.push(['f-tam','elige un tamaño']);
+    if(!d.fecha||d.fecha<$('f-fecha').min)e.push(['f-fecha','elige una fecha desde mañana']);
+    if(!d.hora||d.hora<'10:30'||d.hora>'20:00')e.push(['f-hora','elige una hora entre 10:30 y 20:00']);
+    if(d.ent.startsWith('Delivery')&&!d.dir)e.push(['f-dir','escribe la dirección de entrega']);
+    if(!d.nom)e.push(['f-nom','escribe tu nombre']);
+    if(!d.abono)e.push(['f-abono','acepta la condición del abono']);
+    return e};
+  const done=d=>[d.sabor&&d.relleno,d.tam,d.fecha&&d.hora,d.dis,true,d.nom&&d.abono];
+  let tried=false;
+  const sync=()=>{const d=read();
+    $('w-otro').hidden=!(d.sabor==='Otro'||d.relleno==='Otro');
+    $('w-dir').hidden=!d.ent.startsWith('Delivery');
+    $('w-dis').hidden=d.dis!=='Personalizado';
+    const txt=build(d);$('preview').textContent=txt;
+    $('go').href='https://wa.me/56935300852?text='+encodeURIComponent(txt);
+    f.querySelectorAll('.st').forEach((el,i)=>el.classList.toggle('ok',!!done(d)[i]&&i!==4||(i===4&&!!d.msg)));
+    if(tried)mark(check(d));
+    try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}
+  };
+  const mark=e=>{f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));e.forEach(([id])=>{const el=$(id);if(el)el.classList.add('bad')});
+    $('err').textContent=e.length?'Falta: '+e.map(x=>x[1]).join(', ')+'.':''};
+  $('go').addEventListener('click',ev=>{const e=check(read());if(e.length){ev.preventDefault();tried=true;mark(e);const el=$(e[0][0]);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});if(el.focus)el.focus({preventScroll:true})}}});
+  $('reset').addEventListener('click',()=>{f.reset();tried=false;mark([]);try{localStorage.removeItem(K)}catch(e){}sync()});
+  f.addEventListener('input',sync);f.addEventListener('change',sync);f.addEventListener('submit',e=>e.preventDefault());
+  try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d){
+    for(const [k,id] of [['sabor','f-sabor'],['relleno','f-relleno'],['otro','f-otro'],['fecha','f-fecha'],['hora','f-hora'],['dir','f-dir'],['idea','f-idea'],['msg','f-msg'],['nom','f-nom']])if(typeof d[k]==='string')$(id).value=d[k];
+    $('f-foto').checked=!!d.foto;$('f-abono').checked=!!d.abono;
+    for(const [n,v] of [['tam',d.tam],['ent',d.ent],['dis',d.dis]]){const r=[...f.querySelectorAll('input[name='+n+']')].find(x=>x.value===v);if(r)r.checked=true}
+  }}catch(e){}
+  sync();
 }
 </script>
 </body>
