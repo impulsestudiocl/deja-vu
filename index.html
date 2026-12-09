@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Déjà vu Pastelería</title>
-<meta name="claude:search" content="Landing page de una pastelería de barrio en Maipú, Chile: tortas, pasteles, cóctel, postres y pan. Muestra productos, cómo pedir una torta a pedido, delivery, horario y ubicación, con botón a WhatsApp. Estética limpia en rosa pastel, celeste, crema y menta, con una vitrina ilustrada animada, cinta de productos en movimiento y una versión simplificada para celular.">
+<meta name="claude:search" content="Landing page de una pastelería de barrio en Maipú, Chile: tortas, pasteles, cóctel, postres y pan. Muestra productos con fotos reales, galería de la vitrina, cómo pedir una torta, delivery, horario y ubicación, con botón a WhatsApp. Estética limpia en rosa pastel, celeste, crema y menta, con vitrina ilustrada animada y versión simplificada para celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +81,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .box p{margin-top:14px;font-weight:700}
 /* delivery */
 .deli{background:var(--menta)}
-.deli .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.deli .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(20px,4vw,48px);align-items:center}
+.dimg{width:170px;height:220px;object-fit:cover;border-radius:24px;transform:rotate(3deg);box-shadow:0 10px 0 -2px #9fcdb2;animation:bob 5s ease-in-out infinite}
 .deli .big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;white-space:nowrap}
 .deli .big small{display:block;font-size:16px;font-weight:700;color:var(--ink);opacity:.75;margin-bottom:6px}
 /* visitanos */
@@ -122,7 +123,18 @@ footer a{font-weight:700}
 .card:hover svg{animation:sway .6s ease-in-out 2}
 .feat{transition:transform .25s}
 .feat:hover{transform:translateY(-6px) rotate(-.6deg)}
+.feat .pic{overflow:hidden;background:var(--crema)}
+.feat .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.feat:hover .pic img{transform:scale(1.08)}
 .feat .pic svg{transition:transform .4s}
+.gal{background:var(--celeste)}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.ggrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px;height:clamp(420px,52vw,620px)}
+.ggrid figure{margin:0;position:relative;border-radius:24px;overflow:hidden;background:#fff}
+.ggrid .g1{grid-row:1/3}
+.ggrid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ggrid figure:hover img{transform:scale(1.06)}
+.ggrid figcaption{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
 .feat:hover .pic svg{transform:scale(1.08)}
 .steps li{transition:transform .2s,background .2s}
 .steps li:hover{transform:translateX(6px);background:#FCE7EF}
@@ -157,7 +169,13 @@ nav .logo{font-size:30px}
 .card h3{font-size:17px}
 .dest .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}
 .feat{flex:0 0 78%;scroll-snap-align:center}
-.feat .pic{height:130px}
+.feat .pic{height:150px}
+.ggrid{height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;gap:10px;margin-top:22px}
+.ggrid .g1{grid-row:auto;grid-column:1/3;aspect-ratio:4/3}
+.ggrid .g2,.ggrid .g3{aspect-ratio:1}
+.ggrid figcaption{font-size:13px;left:8px;bottom:8px;padding:4px 10px}
+.ghead .btn{display:none}
+.dimg{display:none}
 .feat .txt p{display:none}
 .box{display:none}
 .steps li{padding:10px 12px;grid-template-columns:38px minmax(0,1fr);gap:12px;font-size:15px}
@@ -196,6 +214,7 @@ footer,footer .wrap{text-align:center;justify-content:center}
     <ul>
       <li><a href="#productos">Productos</a></li>
       <li><a href="#destacados">Destacados</a></li>
+      <li><a href="#galeria">Galería</a></li>
       <li><a href="#pedido">Tortas a pedido</a></li>
       <li><a href="#visitanos">Visítanos</a></li>
     </ul>
@@ -290,17 +309,31 @@ footer,footer .wrap{text-align:center;justify-content:center}
     <h2>Favoritos de la casa</h2>
     <div class="row">
       <article class="feat">
-        <div class="pic" style="background:var(--crema)"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"><use href="#cake" x="40" y="15" width="140" height="140"/><use href="#cake" x="170" y="45" width="100" height="100"/></svg></div>
+        <div class="pic"><img src="img/minitortas.jpg" alt="Mini tortas de Déjà vu con crema, chocolate y fruta" width="590" height="355" loading="lazy"></div>
         <div class="txt"><h3>Mini tortas</h3><p>Del tamaño justo para 4 a 5 personas, ideales para celebrar en familia.</p><span class="price">$8.000 <small>c/u</small></span></div>
       </article>
       <article class="feat">
-        <div class="pic" style="background:#E6F4FA"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"><use href="#tray" x="60" y="10" width="180" height="160"/></svg></div>
+        <div class="pic"><img src="img/principes.jpg" alt="Bandeja de príncipes rellenos con manjar" width="282" height="350" loading="lazy"></div>
         <div class="txt"><h3>Príncipes rellenos</h3><p>Merengue suave relleno con manjar, un clásico chileno de nuestra vitrina.</p><span class="price"><small>Consulta precio en local</small></span></div>
       </article>
       <article class="feat">
-        <div class="pic" style="background:#E8F5EE"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"><rect x="70" y="40" width="160" height="100" rx="14" fill="#fff"/><rect x="86" y="54" width="128" height="72" rx="8" fill="#ADD8E6"/><circle cx="120" cy="80" r="12" fill="#FFF2DC"/><path d="M86 126l40-34 26 22 20-14 42 26z" fill="#B9DFC8"/><path d="M70 130c10 10 20 0 30 8s20-6 30 2 20-6 30 2 20-6 30 2 20-4 20-8v6a14 14 0 0 1-14 14H84a14 14 0 0 1-14-14z" fill="#F5B5CC"/></svg></div>
-        <div class="txt"><h3>Tortas con foto</h3><p>Personaliza tu torta con una foto en papel de azúcar o el diseño que elijas.</p><span class="price"><small>Cotiza por WhatsApp</small></span></div>
+        <div class="pic"><img src="img/torta.jpg" alt="Torta de crema con virutas de chocolate y frambuesas" width="507" height="345" loading="lazy"></div>
+        <div class="txt"><h3>Tortas a pedido</h3><p>Clásicas o personalizadas, con foto en papel de azúcar o el diseño que elijas.</p><span class="price"><small>Cotiza por WhatsApp</small></span></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="band gal" id="galeria">
+  <div class="wrap">
+    <div class="ghead">
+      <h2>Recién salido de la vitrina</h2>
+      <a class="btn ghost" href="https://www.instagram.com/dejavu.pasteleria/" target="_blank" rel="noopener">Ver más en Instagram</a>
+    </div>
+    <div class="ggrid">
+      <figure class="g1"><img src="img/vitrina.jpg" alt="Vitrina de la pastelería con dulces, galletas y pasteles" width="378" height="553" loading="lazy"><figcaption>Nuestra vitrina en Maipú</figcaption></figure>
+      <figure class="g2"><img src="img/pasteles.jpg" alt="Trozos de torta de chocolate con frambuesa y crema" width="517" height="345" loading="lazy"><figcaption>Pasteles de chocolate</figcaption></figure>
+      <figure class="g3"><img src="img/coctel.jpg" alt="Bandeja de cóctel dulce con tartaletas de fruta y merengue" width="640" height="560" loading="lazy"><figcaption>Cóctel dulce</figcaption></figure>
     </div>
   </div>
 </section>
@@ -336,6 +369,7 @@ footer,footer .wrap{text-align:center;justify-content:center}
       <p class="lead" style="color:var(--ink);opacity:.8">Agenda tu pedido por WhatsApp y te lo llevamos a la puerta.</p>
     </div>
     <div class="big"><small>Despacho desde</small>$6.000</div>
+    <img class="dimg" src="img/delivery.jpg" alt="Berlines rellenos de crema pastelera" width="250" height="380" loading="lazy">
   </div>
 </section>
 
@@ -372,7 +406,7 @@ footer,footer .wrap{text-align:center;justify-content:center}
     </div>
     <div>
       <p>Lun a Dom 10:30 a 20:00 · <a href="https://wa.me/56935300852" target="_blank" rel="noopener">+56 9 3530 0852</a> · <a href="https://www.instagram.com/dejavu.pasteleria/" target="_blank" rel="noopener">Instagram</a></p>
-      <p class="note">Ilustraciones provisorias: reemplazar por fotos reales de los productos.</p>
+      <p class="note">Fotos: Instagram @dejavu.pasteleria</p>
     </div>
   </div>
 </footer>
@@ -382,7 +416,7 @@ footer,footer .wrap{text-align:center;justify-content:center}
 </div>
 <script>
 {
-  const els=document.querySelectorAll('main h2,section h2,.lead,.card,.feat,.steps li,.info div,.map,.deli .big,.box');
+  const els=document.querySelectorAll('section h2,.lead,.card,.feat,.ggrid figure,.steps li,.info div,.map,.deli .big,.dimg,.box');
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const vh=innerHeight;
     const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in');t.style.transitionDelay=''},1100)}},{threshold:.12});
