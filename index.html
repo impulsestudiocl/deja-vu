@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Déjà vu Pastelería</title>
-<meta name="claude:search" content="Landing page de una pastelería de barrio en Maipú, Chile: tortas, pasteles, cóctel, postres y pan, con fotos reales y galería de la vitrina. Incluye un formulario para armar una torta a pedido (sabor, tamaño, fecha, diseño, mensaje) que arma el mensaje y lo abre en WhatsApp, más delivery, horario y ubicación. Estética limpia en rosa pastel, celeste, crema y menta, con animaciones y versión simplificada para celular.">
+<meta name="claude:search" content="Landing page de una pastelería de barrio en Maipú, Chile: tortas, pasteles, cóctel, postres y pan. Portada con video real de una torta y fotos tipo polaroid flotantes, cintas de fotos en movimiento, galería con video, formulario para armar una torta a pedido que abre WhatsApp con el mensaje, delivery, horario y ubicación. Estética limpia en rosa pastel, celeste, crema y menta, con versión simplificada para celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -52,8 +52,33 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding:0;list-style:none}
 .facts li{background:#fff;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;white-space:nowrap}
-.scene{margin-top:clamp(28px,4vw,48px);border-radius:28px 28px 0 0;overflow:hidden}
-.scene svg{width:100%;height:auto}
+.scene{margin-top:clamp(28px,4vw,48px);position:relative;padding:0 clamp(40px,9vw,140px) 0 0}
+.reel{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:556/330;background:#F5B5CC;animation:open 1.3s cubic-bezier(.7,0,.2,1) .2s both;box-shadow:0 18px 0 -8px var(--rosa)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.live{position:absolute;left:18px;top:18px;background:#fff;border-radius:999px;padding:6px 14px 6px 30px;font-weight:800;font-size:14px}
+.live::before{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--acento);animation:blink 1.4s ease-in-out infinite}
+.pol{position:absolute;margin:0;background:#fff;padding:8px 8px 34px;border-radius:6px;box-shadow:0 14px 30px -12px rgba(62,42,49,.35);width:clamp(120px,15vw,200px);will-change:transform}
+.pol img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.pol figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 20px/1 Parisienne,cursive}
+.pol>*{pointer-events:none}
+.p1{right:0;top:-24px;rotate:6deg;animation:drop .9s cubic-bezier(.2,.8,.2,1.2) .9s both}
+.p2{right:clamp(10px,4vw,60px);bottom:-30px;rotate:-5deg;animation:drop .9s cubic-bezier(.2,.8,.2,1.2) 1.1s both}
+.p3{left:-18px;bottom:-36px;rotate:-8deg;width:clamp(100px,11vw,150px);animation:drop .9s cubic-bezier(.2,.8,.2,1.2) 1.3s both}
+.pol:hover{z-index:3}
+.spr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+@keyframes open{from{clip-path:inset(40% 40% 40% 40% round 28px)}to{clip-path:inset(0 0 0 0 round 28px)}}
+@keyframes drop{from{opacity:0;translate:0 -40px;scale:.8}to{opacity:1;translate:0 0;scale:1}}
+@keyframes blink{50%{opacity:.25}}
+.thumb{width:72px;height:72px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 0 -2px rgba(62,42,49,.08);transition:transform .4s}
+.card:hover .thumb{transform:rotate(-10deg) scale(1.08)}
+.photos{background:var(--bg);padding:clamp(28px,4vw,48px) 0;display:grid;gap:14px;overflow:hidden}
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq>div{display:flex;gap:14px;width:max-content;animation:slide 50s linear infinite}
+.mq.r>div{animation-direction:reverse;animation-duration:60s}
+.mq:hover>div{animation-play-state:paused}
+.mq img{height:clamp(130px,16vw,200px);aspect-ratio:1;object-fit:cover;border-radius:20px;transition:transform .3s}
+.mq img:hover{transform:scale(1.05) rotate(-2deg)}
+.ggrid video{width:100%;height:100%;object-fit:cover;display:block}
 /* productos */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
 .card{border-radius:24px;padding:26px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start}
@@ -185,12 +210,21 @@ nav .logo{font-size:30px}
 .hero .side p{font-size:16px}
 .hero .cta,.facts{justify-content:center}
 .hero .cta .ghost{display:none}
-.scene{border-radius:20px 20px 0 0;margin-inline:-8px}
-.scene svg{height:230px;width:100%}
+.scene{padding:0 0 26px;margin-inline:-4px}
+.reel{border-radius:20px}
+.pol{width:96px;padding:5px 5px 24px}
+.pol figcaption{font-size:15px;bottom:5px}
+.p1{top:-30px;right:-6px}
+.p2{display:none}
+.p3{left:-6px;bottom:0;width:86px}
+.live{font-size:12px;left:10px;top:10px}
+.mq img{height:110px;border-radius:14px}
+.photos{gap:10px}
+.mq.r{display:none}
 .lead{font-size:16px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
 .card{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:18px 10px;gap:8px}
-.card svg{width:56px;height:56px}
+.thumb{width:60px;height:60px}
 .card p{display:none}
 .card h3{font-size:17px}
 .dest .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}
@@ -269,50 +303,14 @@ footer,footer .wrap{text-align:center;justify-content:center}
       </div>
     </div>
     <div class="scene">
-      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Vitrina ilustrada con una torta de tres pisos, cupcakes, príncipes y una mini torta">
-        <rect width="1200" height="420" fill="#FCE7EF"/>
-        <g opacity=".55" fill="#fff"><circle cx="90" cy="70" r="40"/><circle cx="1110" cy="60" r="56"/><circle cx="1010" cy="120" r="22"/><circle cx="200" cy="140" r="18"/></g>
-        <path d="M0 60h1200" stroke="#F5B5CC" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
-        <g opacity=".8"><rect class="sprinkle" x="503" y="438" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:15s;animation-delay:-15s"/><rect class="sprinkle" x="337" y="411" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:9s;animation-delay:-12s"/><rect class="sprinkle" x="1145" y="437" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:12s;animation-delay:-16s"/><rect class="sprinkle" x="1119" y="446" width="5" height="14" rx="2.5" fill="#B9DFC8" style="animation-duration:11s;animation-delay:-3s"/><rect class="sprinkle" x="556" y="427" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:13s;animation-delay:-8s"/><rect class="sprinkle" x="416" y="421" width="5" height="14" rx="2.5" fill="#B9DFC8" style="animation-duration:13s;animation-delay:-11s"/><rect class="sprinkle" x="197" y="443" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:17s;animation-delay:-7s"/><rect class="sprinkle" x="384" y="431" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:13s;animation-delay:-2s"/><rect class="sprinkle" x="1141" y="438" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:13s;animation-delay:-18s"/><rect class="sprinkle" x="658" y="465" width="5" height="14" rx="2.5" fill="#ADD8E6" style="animation-duration:15s;animation-delay:-13s"/><rect class="sprinkle" x="610" y="455" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:11s;animation-delay:-7s"/><rect class="sprinkle" x="644" y="433" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:10s;animation-delay:-1s"/><rect class="sprinkle" x="967" y="435" width="5" height="14" rx="2.5" fill="#fff" style="animation-duration:17s;animation-delay:-15s"/><rect class="sprinkle" x="722" y="418" width="5" height="14" rx="2.5" fill="#ADD8E6" style="animation-duration:10s;animation-delay:-13s"/><rect class="sprinkle" x="435" y="456" width="5" height="14" rx="2.5" fill="#B9DFC8" style="animation-duration:11s;animation-delay:-11s"/><rect class="sprinkle" x="912" y="441" width="5" height="14" rx="2.5" fill="#fff" style="animation-duration:12s;animation-delay:-10s"/><rect class="sprinkle" x="226" y="407" width="5" height="14" rx="2.5" fill="#ADD8E6" style="animation-duration:13s;animation-delay:-18s"/><rect class="sprinkle" x="506" y="415" width="5" height="14" rx="2.5" fill="#B9DFC8" style="animation-duration:11s;animation-delay:-9s"/><rect class="sprinkle" x="960" y="403" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:14s;animation-delay:-2s"/><rect class="sprinkle" x="605" y="441" width="5" height="14" rx="2.5" fill="#F5B5CC" style="animation-duration:14s;animation-delay:-9s"/><rect class="sprinkle" x="678" y="419" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:18s;animation-delay:-2s"/><rect class="sprinkle" x="620" y="424" width="5" height="14" rx="2.5" fill="#DE7795" style="animation-duration:13s;animation-delay:-4s"/></g>
-        <!-- vitrina -->
-        <rect x="40" y="120" width="1120" height="250" rx="22" fill="#fff" opacity=".55"/>
-        <rect x="40" y="120" width="1120" height="14" rx="7" fill="#ADD8E6"/>
-        <path d="M70 140h200l-40 220H70z" fill="#fff" opacity=".5"/>
-        <rect x="40" y="300" width="1120" height="12" fill="#B9DFC8"/>
-        <rect x="0" y="360" width="1200" height="60" fill="#FFFFFF"/>
-        <rect x="40" y="350" width="1120" height="20" rx="6" fill="#F5B5CC"/>
-        <!-- left: cupcakes -->
-        <g transform="translate(110 210)"><g class="bob d1"><use href="#cup" width="96" height="96"/></g></g>
-        <g transform="translate(196 214)"><g class="bob d2"><use href="#cup" width="88" height="88"/></g></g>
-        <!-- príncipes tray -->
-        <g transform="translate(290 196)"><g class="bob d3"><use href="#tray" width="120" height="120"/></g></g>
-        <!-- big cake center -->
-        <g transform="translate(430 0)"><g class="bob d2" style="animation-duration:6s">
-          <ellipse cx="170" cy="304" rx="160" ry="16" fill="#ADD8E6"/>
-          <rect x="166" y="290" width="8" height="14" fill="#ADD8E6"/>
-          <rect x="40" y="208" width="260" height="86" rx="18" fill="#F5B5CC"/>
-          <rect x="40" y="246" width="260" height="10" fill="#FFF2DC"/>
-          <path d="M40 222c14 18 26 0 40 12s26-4 40 8 26-6 40 6 26-6 40 6 26-4 40-8 20-6 20-10v-12a18 18 0 0 0-18-18H58a18 18 0 0 0-18 18z" fill="#fff"/>
-          <rect x="80" y="140" width="180" height="72" rx="16" fill="#B9DFC8"/>
-          <rect x="80" y="176" width="180" height="8" fill="#FFF2DC"/>
-          <path d="M80 152c12 14 22 0 34 10s22-4 34 6 22-6 34 4 22-8 34-2 18-4 44-6v-6a16 16 0 0 0-16-16H96a16 16 0 0 0-16 16z" fill="#fff"/>
-          <rect x="118" y="86" width="104" height="58" rx="14" fill="#FFF2DC"/>
-          <path d="M118 98c10 10 18 0 26 8s18-4 26 4 18-6 26 2 16-4 26-4v-6a14 14 0 0 0-14-14h-76a14 14 0 0 0-14 14z" fill="#F5B5CC"/>
-          <g fill="#DE7795"><circle cx="140" cy="80" r="9"/><circle cx="170" cy="74" r="10"/><circle cx="200" cy="80" r="9"/></g>
-          <path d="M170 64c2-8 8-12 14-12" stroke="#7fb79a" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <g fill="#DE7795"><circle cx="70" cy="270" r="5"/><circle cx="120" cy="278" r="5"/><circle cx="170" cy="270" r="5"/><circle cx="220" cy="278" r="5"/><circle cx="270" cy="270" r="5"/></g>
-          </g><g class="float"><path d="M300 92l8-14 8 14-8 14z" fill="#ADD8E6"/><path d="M28 140l6-10 6 10-6 10z" fill="#B9DFC8"/></g>
-        </g>
-        <!-- right: mini torta, slice, bread -->
-        <g transform="translate(790 186)"><g class="bob d0"><use href="#cake" width="130" height="130"/></g></g>
-        <g transform="translate(920 216)"><g class="bob d1"><use href="#slice" width="96" height="96"/></g></g>
-        <g transform="translate(1010 222)"><g class="bob d2"><use href="#croi" width="96" height="96"/></g></g>
-        <!-- price tags -->
-        <g font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#3E2A31">
-          <rect x="802" y="318" width="108" height="28" rx="14" fill="#fff"/><text x="856" y="338" text-anchor="middle">Mini torta</text>
-          <rect x="300" y="318" width="104" height="28" rx="14" fill="#fff"/><text x="352" y="338" text-anchor="middle">Príncipes</text>
-        </g>
-      </svg>
+      <div class="reel">
+        <video autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-label="Video de una torta de crema con chocolate y frambuesas de Déjà vu"><source src="img/hero.mp4" type="video/mp4"></video>
+        <span class="live">Hecho hoy en Maipú</span>
+        <svg class="spr" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><rect class="sprinkle" x="341" y="579" width="6" height="16" rx="3" fill="#DE7795" style="animation-duration:9s;animation-delay:-2s"/><rect class="sprinkle" x="850" y="628" width="6" height="16" rx="3" fill="#F5B5CC" style="animation-duration:14s;animation-delay:-1s"/><rect class="sprinkle" x="941" y="624" width="6" height="16" rx="3" fill="#ADD8E6" style="animation-duration:9s;animation-delay:-2s"/><rect class="sprinkle" x="454" y="613" width="6" height="16" rx="3" fill="#F5B5CC" style="animation-duration:12s;animation-delay:-2s"/><rect class="sprinkle" x="574" y="614" width="6" height="16" rx="3" fill="#F5B5CC" style="animation-duration:10s;animation-delay:-7s"/><rect class="sprinkle" x="655" y="640" width="6" height="16" rx="3" fill="#fff" style="animation-duration:9s;animation-delay:-12s"/><rect class="sprinkle" x="60" y="588" width="6" height="16" rx="3" fill="#F5B5CC" style="animation-duration:17s;animation-delay:-4s"/><rect class="sprinkle" x="306" y="613" width="6" height="16" rx="3" fill="#ADD8E6" style="animation-duration:17s;animation-delay:-3s"/><rect class="sprinkle" x="594" y="599" width="6" height="16" rx="3" fill="#fff" style="animation-duration:11s;animation-delay:-3s"/><rect class="sprinkle" x="605" y="633" width="6" height="16" rx="3" fill="#ADD8E6" style="animation-duration:14s;animation-delay:-3s"/><rect class="sprinkle" x="570" y="568" width="6" height="16" rx="3" fill="#fff" style="animation-duration:9s;animation-delay:-6s"/><rect class="sprinkle" x="518" y="628" width="6" height="16" rx="3" fill="#DE7795" style="animation-duration:14s;animation-delay:-14s"/><rect class="sprinkle" x="609" y="618" width="6" height="16" rx="3" fill="#B9DFC8" style="animation-duration:13s;animation-delay:-7s"/><rect class="sprinkle" x="823" y="583" width="6" height="16" rx="3" fill="#ADD8E6" style="animation-duration:10s;animation-delay:-9s"/><rect class="sprinkle" x="547" y="623" width="6" height="16" rx="3" fill="#B9DFC8" style="animation-duration:16s;animation-delay:-9s"/><rect class="sprinkle" x="633" y="569" width="6" height="16" rx="3" fill="#F5B5CC" style="animation-duration:17s;animation-delay:-13s"/><rect class="sprinkle" x="178" y="603" width="6" height="16" rx="3" fill="#ADD8E6" style="animation-duration:16s;animation-delay:-13s"/><rect class="sprinkle" x="50" y="569" width="6" height="16" rx="3" fill="#fff" style="animation-duration:14s;animation-delay:-10s"/></svg>
+      </div>
+      <figure class="pol p1 par" data-s=".06"><img src="img/corazon.jpg" alt="Torta corazón con crema roja y blanca" width="800" height="1030"><figcaption>Tortas a pedido</figcaption></figure>
+      <figure class="pol p2 par" data-s="-.05"><img src="img/tart5.jpg" alt="Tartaletas de merengue tostado" width="800" height="800"><figcaption>Cóctel dulce</figcaption></figure>
+      <figure class="pol p3 par" data-s=".09"><img src="img/principes.jpg" alt="Príncipes rellenos con manjar" width="562" height="700"><figcaption>Príncipes</figcaption></figure>
     </div>
   </div>
 </header>
@@ -324,12 +322,12 @@ footer,footer .wrap{text-align:center;justify-content:center}
     <h2>Lo que encuentras en la vitrina</h2>
     <p class="lead">Todo lo que mostramos en nuestro Instagram, preparado para tu once, tu celebración o tu evento.</p>
     <div class="grid">
-      <article class="card c2"><svg><use href="#cake"/></svg><div><h3>Tortas</h3><p>Clásicas y personalizadas, en distintos tamaños y sabores.</p></div></article>
-      <article class="card c1"><svg><use href="#slice"/></svg><div><h3>Pasteles</h3><p>Trozos y pasteles individuales para disfrutar en el día.</p></div></article>
-      <article class="card c3"><svg><use href="#tray"/></svg><div><h3>Cóctel</h3><p>Coctelería dulce para cumpleaños, oficinas y eventos.</p></div></article>
-      <article class="card c4"><svg><use href="#cup"/></svg><div><h3>Postres</h3><p>Postres frescos que cambian según la temporada.</p></div></article>
-      <article class="card c1"><svg><use href="#croi"/></svg><div><h3>Delicias</h3><p>Dulces de vitrina como nuestros príncipes rellenos con manjar.</p></div></article>
-      <article class="card c2"><svg><use href="#bread"/></svg><div><h3>Pan</h3><p>Pan del día para acompañar la once en casa.</p></div></article>
+      <article class="card c2"><img class="thumb" src="img/corazon.jpg" alt="Torta corazón" loading="lazy"><div><h3>Tortas</h3><p>Clásicas y personalizadas, en distintos tamaños y sabores.</p></div></article>
+      <article class="card c1"><img class="thumb" src="img/choco2.jpg" alt="Trozo de torta de chocolate" loading="lazy"><div><h3>Pasteles</h3><p>Trozos y pasteles individuales para disfrutar en el día.</p></div></article>
+      <article class="card c3"><img class="thumb" src="img/tart2.jpg" alt="Bandeja de cóctel dulce" loading="lazy"><div><h3>Cóctel</h3><p>Coctelería dulce para cumpleaños, oficinas y eventos.</p></div></article>
+      <article class="card c4"><img class="thumb" src="img/tart5.jpg" alt="Tartaletas de merengue" loading="lazy"><div><h3>Postres</h3><p>Postres frescos que cambian según la temporada.</p></div></article>
+      <article class="card c1"><img class="thumb" src="img/delivery.jpg" alt="Berlines con crema pastelera" loading="lazy"><div><h3>Delicias</h3><p>Dulces de vitrina como nuestros príncipes rellenos con manjar.</p></div></article>
+      <article class="card c2"><img class="thumb" src="img/pan.jpg" alt="Pan y dulces de la vitrina" loading="lazy"><div><h3>Pan</h3><p>Pan del día para acompañar la once en casa.</p></div></article>
     </div>
   </div>
 </section>
@@ -339,11 +337,11 @@ footer,footer .wrap{text-align:center;justify-content:center}
     <h2>Favoritos de la casa</h2>
     <div class="row">
       <article class="feat">
-        <div class="pic"><img src="img/minitortas.jpg" alt="Mini tortas de Déjà vu con crema, chocolate y fruta" width="590" height="355" loading="lazy"></div>
+        <div class="pic"><img src="img/minitortas.jpg" alt="Mini tortas de Déjà vu con crema, chocolate y fruta" width="900" height="541" loading="lazy"></div>
         <div class="txt"><h3>Mini tortas</h3><p>Del tamaño justo para 4 a 5 personas, ideales para celebrar en familia.</p><span class="price">$8.000 <small>c/u</small></span></div>
       </article>
       <article class="feat">
-        <div class="pic"><img src="img/principes.jpg" alt="Bandeja de príncipes rellenos con manjar" width="282" height="350" loading="lazy"></div>
+        <div class="pic"><img src="img/principes.jpg" alt="Bandeja de príncipes rellenos con manjar" width="562" height="700" loading="lazy"></div>
         <div class="txt"><h3>Príncipes rellenos</h3><p>Merengue suave relleno con manjar, un clásico chileno de nuestra vitrina.</p><span class="price"><small>Consulta precio en local</small></span></div>
       </article>
       <article class="feat">
@@ -354,6 +352,11 @@ footer,footer .wrap{text-align:center;justify-content:center}
   </div>
 </section>
 
+<section class="photos" aria-label="Fotos de productos de Déjà vu">
+  <div class="mq l"><div><img src="img/tart1.jpg" alt="" loading="lazy"><img src="img/choco1.jpg" alt="" loading="lazy"><img src="img/corazon.jpg" alt="" loading="lazy"><img src="img/frutas.jpg" alt="" loading="lazy"><img src="img/tart4.jpg" alt="" loading="lazy"><img src="img/minitortas.jpg" alt="" loading="lazy"><img src="img/choco2.jpg" alt="" loading="lazy"><img src="img/tart1.jpg" alt="" loading="lazy"><img src="img/choco1.jpg" alt="" loading="lazy"><img src="img/corazon.jpg" alt="" loading="lazy"><img src="img/frutas.jpg" alt="" loading="lazy"><img src="img/tart4.jpg" alt="" loading="lazy"><img src="img/minitortas.jpg" alt="" loading="lazy"><img src="img/choco2.jpg" alt="" loading="lazy"></div></div>
+  <div class="mq r"><div><img src="img/tart6.jpg" alt="" loading="lazy"><img src="img/chocotorta.jpg" alt="" loading="lazy"><img src="img/principes.jpg" alt="" loading="lazy"><img src="img/tart3.jpg" alt="" loading="lazy"><img src="img/delivery.jpg" alt="" loading="lazy"><img src="img/tart2.jpg" alt="" loading="lazy"><img src="img/vitrina.jpg" alt="" loading="lazy"><img src="img/tart6.jpg" alt="" loading="lazy"><img src="img/chocotorta.jpg" alt="" loading="lazy"><img src="img/principes.jpg" alt="" loading="lazy"><img src="img/tart3.jpg" alt="" loading="lazy"><img src="img/delivery.jpg" alt="" loading="lazy"><img src="img/tart2.jpg" alt="" loading="lazy"><img src="img/vitrina.jpg" alt="" loading="lazy"></div></div>
+</section>
+
 <section class="band gal" id="galeria">
   <div class="wrap">
     <div class="ghead">
@@ -361,9 +364,9 @@ footer,footer .wrap{text-align:center;justify-content:center}
       <a class="btn ghost" href="https://www.instagram.com/dejavu.pasteleria/" target="_blank" rel="noopener">Ver más en Instagram</a>
     </div>
     <div class="ggrid">
-      <figure class="g1"><img src="img/vitrina.jpg" alt="Vitrina de la pastelería con dulces, galletas y pasteles" width="378" height="553" loading="lazy"><figcaption>Nuestra vitrina en Maipú</figcaption></figure>
-      <figure class="g2"><img src="img/pasteles.jpg" alt="Trozos de torta de chocolate con frambuesa y crema" width="517" height="345" loading="lazy"><figcaption>Pasteles de chocolate</figcaption></figure>
-      <figure class="g3"><img src="img/coctel.jpg" alt="Bandeja de cóctel dulce con tartaletas de fruta y merengue" width="640" height="560" loading="lazy"><figcaption>Cóctel dulce</figcaption></figure>
+      <figure class="g1"><img src="img/vitrina.jpg" alt="Vitrina de la pastelería con dulces, galletas y pasteles" width="616" height="900" loading="lazy"><figcaption>Nuestra vitrina en Maipú</figcaption></figure>
+      <figure class="g2"><video autoplay muted loop playsinline preload="metadata" poster="img/pasteles-poster.jpg" aria-label="Video de trozos de torta de chocolate y de maracuyá"><source src="img/pasteles.mp4" type="video/mp4"></video><figcaption>Pasteles del día</figcaption></figure>
+      <figure class="g3"><img src="img/tart3.jpg" alt="Bandeja de cóctel dulce con tartaletas de fruta y merengue" width="800" height="800" loading="lazy"><figcaption>Cóctel dulce</figcaption></figure>
     </div>
   </div>
 </section>
@@ -441,7 +444,7 @@ footer,footer .wrap{text-align:center;justify-content:center}
       <p class="lead" style="color:var(--ink);opacity:.8">Agenda tu pedido por WhatsApp y te lo llevamos a la puerta.</p>
     </div>
     <div class="big"><small>Despacho desde</small>$6.000</div>
-    <img class="dimg" src="img/delivery.jpg" alt="Berlines rellenos de crema pastelera" width="250" height="380" loading="lazy">
+    <img class="dimg" src="img/delivery.jpg" alt="Berlines rellenos de crema pastelera" width="460" height="700" loading="lazy">
   </div>
 </section>
 
@@ -488,7 +491,9 @@ footer,footer .wrap{text-align:center;justify-content:center}
 </div>
 <script>
 {
-  const els=document.querySelectorAll('section h2,.lead,.card,.feat,.ggrid figure,.info div,.map,.deli .big,.dimg');
+  const pars=[...document.querySelectorAll('.par')];
+  if(pars.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let tk=false;const pr=()=>{const y=scrollY;pars.forEach(el=>el.style.transform='translateY('+(y*parseFloat(el.dataset.s)).toFixed(1)+'px)');tk=false};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(pr)}},{passive:true})}
+  const els=document.querySelectorAll('section h2,.lead,.card,.feat,.ggrid figure,.st,.info div,.map,.deli .big,.dimg');
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const vh=innerHeight;
     const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in');t.style.transitionDelay=''},1100)}},{threshold:.12});
